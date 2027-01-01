@@ -5,6 +5,22 @@
   "projectType": "application",
   "tags": [],
   "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "main": "apps/warehouses/src/main.ts",
+        "outputPath": "apps/warehouses/dist",
+        "tsConfig": "apps/warehouses/tsconfig.app.json",
+        "assets": ["apps/warehouses/src/assets"],
+        "generatePackageJson": false
+      },
+      "configurations": {
+        "development": {},
+        "production": {}
+      }
+    },
     "prune-lockfile": {
       "dependsOn": ["build"],
       "cache": true,
