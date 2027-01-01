@@ -1,0 +1,9 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+allowBuilds:
+  '@swc/core': true
+  '@parcel/watcher': false
+  nx: true
+  unrs-resolver: false
+  '@nestjs/core': false
