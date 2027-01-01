@@ -45,6 +45,7 @@ Thumbs.db
 
 .nx/cache
 .nx/workspace-data
+.nx/
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
 
@@ -55,3 +56,11 @@ Thumbs.db
 .nx/migrate-runs
 vitest.config.*.timestamp*
 .vitest
+
+# Runtime logs
+*.log
+logs/
+
+# Local Supabase CLI state left from previous setups
+supabase/.temp/
+supabase/.branches/

@@ -21,8 +21,7 @@ Nx-монорепозиторий с двумя независимыми NestJS-
 
 ## Базы данных
 
-- `documents` использует Supabase PostgreSQL; локальный экземпляр запускается через Supabase CLI.
-- `warehouses` использует PostgreSQL.
+- `documents` и `warehouses` используют PostgreSQL.
 
 Для локального запуска без Docker скопируйте соответствующий `.env.example` в `.env`. Настоящие секреты не должны попадать в репозиторий.
 
@@ -44,29 +43,20 @@ pnpm nx serve documents
 pnpm nx serve warehouses
 ```
 
-## Локальный запуск через Supabase CLI и Docker Compose
+## Локальный запуск через Docker Compose
 
-Требования: Docker Desktop, Node.js 24 и pnpm. Supabase CLI запускается через `pnpm dlx`, поэтому устанавливать его глобально не нужно.
-
-Конфигурация Supabase уже находится в `supabase/config.jsonc`. Запустите локальный Supabase из корня репозитория:
-
-```bash
-pnpm dlx supabase start
-```
-
-После этого запустите приложения и локальную PostgreSQL для `warehouses`:
+Требования: Docker Desktop, Node.js 24 и pnpm. Запустите оба приложения и отдельные PostgreSQL-базы:
 
 ```bash
 docker compose up --build
 ```
 
-В compose `documents` подключается к базе Supabase через `host.docker.internal:54322`, поэтому отдельный `.env` для запуска через Docker Compose не требуется. Сервисы будут доступны по адресам `http://localhost:3000/api` и `http://localhost:3001/api`. Supabase Studio доступен по адресу `http://localhost:54323`.
+В Compose для каждого сервиса запускается отдельный PostgreSQL-контейнер. `documents` использует базу `documents`, доступную с хоста на порту `5433`, а `warehouses` — базу `warehouses` на порту `5432`. Сервисы будут доступны по адресам `http://localhost:3000/api` и `http://localhost:3001/api`.
 
-Остановите приложения и Supabase командами:
+Остановите приложения и базы данных командой:
 
 ```bash
 docker compose down
-pnpm dlx supabase stop
 ```
 
 ## Docker
