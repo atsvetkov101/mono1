@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+.nx
+node_modules
+dist
+out-tsc
+coverage
+test-output
+.env
+.env.*
+!.env.example

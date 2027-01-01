@@ -1,0 +1,46 @@
+services:
+  warehouses-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: warehouses
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - warehouses-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d warehouses']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  documents:
+    build:
+      context: .
+      dockerfile: apps/documents/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@host.docker.internal:54322/postgres
+      DATABASE_SSL: 'false'
+      PORT: '3000'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    ports:
+      - '3000:3000'
+
+  warehouses:
+    build:
+      context: .
+      dockerfile: apps/warehouses/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@warehouses-db:5432/warehouses
+      DATABASE_SSL: 'false'
+      PORT: '3001'
+    depends_on:
+      warehouses-db:
+        condition: service_healthy
+    ports:
+      - '3001:3001'
+
+volumes:
+  warehouses-postgres-data:
